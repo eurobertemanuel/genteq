@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genteq — Plataforma de RH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: #F1F5F9; color: #0F1A2E; -webkit-font-smoothing: antialiased; }
+button { font-family: 'Inter', sans-serif; cursor: pointer; }
+input { font-family: 'Inter', sans-serif; }
+
+/* ===== SCREENS ===== */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: flex; }
+
+/* ===== LANDING ===== */
+#screen-landing { flex-direction: column; background: #F1F5F9; overflow-y: auto; }
+
+.lp-nav { background: #fff; border-bottom: 0.5px solid #E2E8F0; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 10; }
+.lp-logo { display: flex; align-items: center; gap: 10px; }
+.logo-mark { width: 28px; height: 28px; border-radius: 7px; background: #0F1A2E; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5px; padding: 5px; flex-shrink: 0; }
+.logo-mark span { display: block; border-radius: 1.5px; }
+.logo-word { font-size: 16px; font-weight: 500; color: #0F1A2E; letter-spacing: -0.02em; }
+.logo-word em { color: #2563EB; font-style: normal; }
+.lp-nav-links { display: flex; gap: 24px; }
+.lp-nav-link { font-size: 13px; color: #64748B; background: none; border: none; padding: 0; }
+.lp-nav-link:hover { color: #0F1A2E; }
+.btn-primary { font-size: 13px; font-weight: 500; padding: 8px 18px; border-radius: 8px; background: #2563EB; color: #fff; border: none; }
+.btn-primary:hover { background: #1D4ED8; }
+.btn-secondary { font-size: 13px; font-weight: 500; padding: 8px 18px; border-radius: 8px; background: #fff; color: #0F1A2E; border: 0.5px solid #E2E8F0; }
+.btn-secondary:hover { border-color: #CBD5E1; }
+
+.lp-hero { padding: 72px 48px 56px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+.lp-badge { font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 20px; background: #EFF6FF; color: #1D4ED8; border: 0.5px solid #BFDBFE; display: inline-flex; align-items: center; gap: 6px; }
+.lp-title { font-size: 42px; font-weight: 500; color: #0F1A2E; letter-spacing: -0.03em; line-height: 1.15; max-width: 600px; }
+.lp-title em { color: #2563EB; font-style: normal; }
+.lp-sub { font-size: 15px; color: #64748B; line-height: 1.7; max-width: 480px; }
+.lp-btns { display: flex; gap: 10px; }
+.lp-stats { display: flex; gap: 40px; margin-top: 8px; }
+.lp-stat-val { font-size: 24px; font-weight: 500; color: #0F1A2E; text-align: center; }
+.lp-stat-label { font-size: 11px; color: #94A3B8; text-align: center; margin-top: 2px; }
+
+.lp-preview { padding: 0 48px 64px; }
+.lp-preview-inner { background: #0F1A2E; border-radius: 16px; padding: 24px; display: flex; gap: 0; height: 280px; overflow: hidden; }
+.lp-prev-sidebar { width: 140px; flex-shrink: 0; padding-right: 16px; border-right: 1px solid rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 4px; }
+.lp-prev-logo { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.lp-prev-logo-mark { width: 22px; height: 22px; border-radius: 5px; background: #1E3A6E; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 4px; }
+.lp-prev-logo-mark span { display: block; border-radius: 1px; }
+.lp-prev-logo-text { font-size: 12px; font-weight: 500; color: #fff; }
+.lp-prev-logo-text em { color: #60A5FA; font-style: normal; }
+.lp-prev-nav { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 6px; font-size: 10px; color: rgba(255,255,255,0.4); }
+.lp-prev-nav .ic { font-size: 12px; }
+.lp-prev-nav.active { color: #fff; background: rgba(37,99,235,0.25); }
+.lp-prev-main { flex: 1; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; }
+.lp-prev-title { font-size: 14px; font-weight: 500; color: #fff; }
+.lp-prev-sub { font-size: 10px; color: rgba(255,255,255,0.4); }
+.lp-prev-metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.lp-prev-metric { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 8px 10px; }
+.lp-prev-metric-val { font-size: 16px; font-weight: 500; color: #fff; }
+.lp-prev-metric-label { font-size: 9px; color: rgba(255,255,255,0.35); margin-top: 1px; }
+.lp-prev-tasks { display: flex; flex-direction: column; gap: 6px; }
+.lp-prev-task { background: rgba(255,255,255,0.05); border-radius: 6px; padding: 7px 10px; display: flex; align-items: center; gap: 8px; }
+.lp-prev-check { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.2); flex-shrink: 0; }
+.lp-prev-check.done { background: #2563EB; border-color: #2563EB; }
+.lp-prev-task-name { font-size: 10px; color: rgba(255,255,255,0.7); flex: 1; }
+.lp-prev-task-name.done { text-decoration: line-through; color: rgba(255,255,255,0.3); }
+.lp-prev-tag { font-size: 9px; font-weight: 500; padding: 1px 5px; border-radius: 3px; }
+.tag-rh-dark { background: rgba(37,99,235,0.3); color: #93C5FD; }
+.tag-ti-dark { background: rgba(245,158,11,0.3); color: #FCD34D; }
+.tag-g-dark { background: rgba(34,197,94,0.3); color: #86EFAC; }
+
+.lp-modulos { padding: 0 48px 64px; }
+.lp-section-badge { font-size: 11px; font-weight: 500; color: #2563EB; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
+.lp-section-title { font-size: 28px; font-weight: 500; color: #0F1A2E; letter-spacing: -0.02em; margin-bottom: 6px; }
+.lp-section-sub { font-size: 14px; color: #64748B; margin-bottom: 24px; }
+.lp-mod-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.lp-mod-card { background: #fff; border: 0.5px solid #E2E8F0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.lp-mod-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.lp-mod-icon .ic { font-size: 18px; }
+.lp-mod-nome { font-size: 13px; font-weight: 500; color: #0F1A2E; }
+.lp-mod-desc { font-size: 11px; color: #64748B; line-height: 1.5; }
+.lp-mod-badge { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 4px; align-self: flex-start; }
+.badge-mvp { background: #EFF6FF; color: #1D4ED8; }
+.badge-soon { background: #F0FDF4; color: #15803D; }
+
+.lp-cta { padding: 0 48px 64px; }
+.lp-cta-inner { background: #0F1A2E; border-radius: 16px; padding: 48px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.lp-cta-title { font-size: 28px; font-weight: 500; color: #fff; letter-spacing: -0.02em; }
+.lp-cta-title em { color: #60A5FA; font-style: normal; }
+.lp-cta-sub { font-size: 14px; color: rgba(255,255,255,0.5); max-width: 380px; line-height: 1.6; }
+
+/* ===== LOGIN ===== */
+#screen-login { align-items: center; justify-content: center; background: #F1F5F9; min-height: 100vh; }
+.login-card { background: #fff; border: 0.5px solid #E2E8F0; border-radius: 16px; padding: 40px; width: 380px; display: flex; flex-direction: column; gap: 24px; }
+.login-logo { display: flex; align-items: center; gap: 10px; justify-content: center; }
+.login-title { font-size: 20px; font-weight: 500; color: #0F1A2E; text-align: center; letter-spacing: -0.02em; }
+.login-sub { font-size: 13px; color: #64748B; text-align: center; margin-top: 6px; }
+.login-fields { display: flex; flex-direction: column; gap: 12px; }
+.field-label { font-size: 11px; font-weight: 500; color: #64748B; margin-bottom: 5px; }
+.field-input { width: 100%; padding: 9px 12px; border-radius: 8px; border: 0.5px solid #E2E8F0; font-size: 13px; color: #0F1A2E; outline: none; background: #F8FAFC; }
+.field-input:focus { border-color: #93C5FD; background: #fff; }
+.login-btn { width: 100%; padding: 10px; border-radius: 8px; background: #2563EB; color: #fff; border: none; font-size: 13px; font-weight: 500; }
+.login-btn:hover { background: #1D4ED8; }
+.login-footer { font-size: 12px; color: #94A3B8; text-align: center; }
+.login-footer a { color: #2563EB; text-decoration: none; cursor: pointer; }
+.login-roles { display: flex; gap: 8px; }
+.role-btn { flex: 1; padding: 8px; border-radius: 8px; border: 0.5px solid #E2E8F0; background: #F8FAFC; font-size: 11px; color: #64748B; text-align: center; }
+.role-btn.active { border-color: #93C5FD; background: #EFF6FF; color: #1D4ED8; font-weight: 500; }
+
+/* ===== APP SHELL ===== */
+#screen-app { flex-direction: row; }
+.app-sidebar { width: 210px; background: #0F1A2E; display: flex; flex-direction: column; padding: 18px 0; flex-shrink: 0; height: 100vh; position: sticky; top: 0; overflow-y: auto; }
+.app-logo { display: flex; align-items: center; gap: 10px; padding: 0 18px 18px; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 14px; }
+.app-logo-mark { width: 28px; height: 28px; border-radius: 7px; background: #1E3A6E; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5px; padding: 5px; flex-shrink: 0; }
+.app-logo-mark span { display: block; border-radius: 1.5px; }
+.app-logo-word { font-size: 14px; font-weight: 500; color: #fff; letter-spacing: -0.01em; }
+.app-logo-word em { color: #60A5FA; font-style: normal; }
+.app-logo-sub { font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 1px; }
+.app-nav-label { font-size: 10px; font-weight: 500; color: rgba(255,255,255,0.3); letter-spacing: 0.07em; text-transform: uppercase; padding: 0 18px 5px; }
+.app-nav-item { display: flex; align-items: center; gap: 9px; padding: 7px 18px; font-size: 12px; color: rgba(255,255,255,0.45); cursor: pointer; border-right: 2px solid transparent; transition: all 0.15s; }
+.app-nav-item .ic { font-size: 15px; }
+.app-nav-item:hover { color: rgba(255,255,255,0.7); }
+.app-nav-item.active { color: #fff; background: rgba(37,99,235,0.25); border-right-color: #2563EB; }
+.app-nav-item.active .ic { color: #60A5FA; }
+.app-nav-item.locked { color: rgba(255,255,255,0.18); cursor: default; }
+.app-nav-item.locked:hover { color: rgba(255,255,255,0.18); }
+.app-user { margin-top: auto; padding: 14px 18px 0; border-top: 1px solid rgba(255,255,255,0.07); display: flex; align-items: center; gap: 10px; }
+.app-user-avatar { width: 30px; height: 30px; border-radius: 50%; background: #1E3A6E; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: #60A5FA; flex-shrink: 0; }
+.app-user-name { font-size: 12px; font-weight: 500; color: #fff; }
+.app-user-role { font-size: 10px; color: rgba(255,255,255,0.35); }
+.app-logout { font-size: 10px; color: rgba(255,255,255,0.25); cursor: pointer; margin-left: auto; }
+.app-logout:hover { color: rgba(255,255,255,0.5); }
+
+.app-main { flex: 1; overflow-y: auto; height: 100vh; }
+.app-page { display: none; padding: 24px; }
+.app-page.active { display: block; }
+
+/* ===== COMMON ===== */
+.page-title { font-size: 16px; font-weight: 500; color: #0F1A2E; }
+.page-sub { font-size: 12px; color: #64748B; margin-top: 2px; }
+.page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+.metrics-grid { display: grid; gap: 10px; margin-bottom: 16px; }
+.metric-card { background: #fff; border: 0.5px solid #E2E8F0; border-radius: 10px; padding: 12px 14px; }
+.metric-label { font-size: 11px; color: #64748B; margin-bottom: 4px; }
+.metric-value { font-size: 22px; font-weight: 500; color: #0F1A2E; }
+.metric-sub { font-size: 11px; color: #94A3B8; margin-top: 2px; }
+.metric-sub.up { color: #15803D; }
+.card { background: #fff; border: 0.5px solid #E2E8F0; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.card-title { font-size: 12px; font-weight: 500; color: #0F1A2E; margin-bottom: 10px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.pill { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 4px; }
+.pill-blue { background: #EFF6FF; color: #1D4ED8; }
+.pill-green { background: #F0FDF4; color: #15803D; }
+.pill-amber { background: #FFFBEB; color: #B45309; }
+.pill-red { background: #FEF2F2; color: #B91C1C; }
+.pill-gray { background: #F1F5F9; color: #64748B; }
+.prog-bar-wrap { height: 6px; background: #F1F5F9; border-radius: 3px; overflow: hidden; }
+.prog-bar-fill { height: 100%; border-radius: 3px; background: #2563EB; }
+.day-badge { font-size: 11px; font-weight: 500; background: #EFF6FF; color: #1D4ED8; padding: 4px 10px; border-radius: 20px; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.section-link { font-size: 11px; color: #2563EB; cursor: pointer; background: none; border: none; padding: 0; }
+
+/* ===== ONBOARDING ===== */
+.ob-phases { display: flex; gap: 10px; margin-bottom: 12px; }
+.ob-phase { flex: 1; border: 0.5px solid #E2E8F0; border-radius: 10px; padding: 12px 14px; background: #fff; }
+.ob-phase.current { border-color: #93C5FD; background: #EFF6FF; }
+.ob-phase-label { font-size: 10px; font-weight: 500; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+.ob-phase.current .ob-phase-label { color: #2563EB; }
+.ob-phase-name { font-size: 13px; font-weight: 500; color: #0F1A2E; }
+.ob-phase-count { font-size: 11px; color: #94A3B8; margin-top: 2px; }
+.ob-phase.current .ob-phase-count { color: #60A5FA; }
+.ob-task { display: flex; align-items: center; gap: 12px; background: #fff; border: 0.5px solid #E2E8F0; border-radius: 10px; padding: 11px 14px; margin-bottom: 8px; cursor: pointer; transition: border-color 0.15s; }
+.ob-task:hover { border-color: #93C5FD; }
+.ob-task-check { width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid #CBD5E1; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
+.ob-task-check.done { background: #2563EB; border-color: #2563EB; }
+.ob-task-check.done::after { content: '✓'; font-size: 10px; color: white; }
+.ob-task-name { font-size: 12px; color: #0F1A2E; flex: 1; }
+.ob-task-name.done { text-decoration: line-through; color: #94A3B8; }
+.ob-task-meta { font-size: 10px; color: #94A3B8; }
+.step-dots { display: flex; gap: 5px; margin-top: 8px; }
+.step-dot { flex: 1; height: 3px; border-radius: 2px; background: #E2E8F0; }
+.step-dot.done { background: #2563EB; }
+.step-dot.active { background: #93C5FD; }
+
+/* ===== CLIMA ===== */
+.bar-chart { display: flex; flex-direction: column; gap: 8px; }
+.bar-row { display: flex; align-items: center; gap: 8px; }
+.bar-name { font-size: 11px; color: #64748B; width: 90px; flex-shrink: 0; }
+.bar-track { flex: 1; height: 7px; background: #F1F5F9; border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; }
+.bar-val { font-size: 11px; color: #0F1A2E; font-weight: 500; width: 28px; text-align: right; flex-shrink: 0; }
+.comment-item { display: flex; gap: 10px; margin-bottom: 8px; }
+.comment-avatar { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 500; flex-shrink: 0; }
+.comment-text { font-size: 11px; color: #64748B; line-height: 1.5; }
+.comment-meta { font-size: 10px; color: #94A3B8; margin-top: 2px; }
+
+/* ===== KANBAN R&S ===== */
+.kanban-board { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+.kanban-col { background: #fff; border: 0.5px solid #E2E8F0; border-radius: 10px; padding: 10px; min-height: 260px; }
+.kanban-col-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.kanban-col-title { font-size: 11px; font-weight: 500; color: #64748B; }
+.kanban-count { font-size: 10px; padding: 1px 6px; border-radius: 10px; background: #F1F5F9; color: #94A3B8; }
+.cand-card { background: #F8FAFC; border: 0.5px solid #E2E8F0; border-radius: 8px; padding: 10px; margin-bottom: 7px; cursor: pointer; }
+.cand-card:hover { border-color: #93C5FD; }
+.cand-top { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+.cand-av { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 500; flex-shrink: 0; }
+.cand-nome { font-size: 11px; font-weight: 500; color: #0F1A2E; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cand-vaga { font-size: 10px; color: #94A3B8; margin-bottom: 5px; }
+.cand-tags { display: flex; gap: 3px; flex-wrap: wrap; margin-bottom: 5px; }
+.cand-tag { font-size: 9px; padding: 1px 5px; border-radius: 3px; background: #F1F5F9; color: #64748B; border: 0.5px solid #E2E8F0; }
+.cand-tag.match { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+.score-row { display: flex; align-items: center; gap: 6px; }
+.score-bar { flex: 1; height: 4px; background: #E2E8F0; border-radius: 2px; overflow: hidden; }
+.score-fill { height: 100%; border-radius: 2px; }
+.score-val { font-size: 10px; font-weight: 500; color: #0F1A2E; }
+
+/* ===== TOAST ===== */
+.toast { position: fixed; bottom: 24px; right: 24px; background: #0F1A2E; color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 13px; display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(8px); transition: all 0.3s; z-index: 100; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast .ic { color: #60A5FA; font-size: 16px; }
+
+/* ===== LOCKED ===== */
+.locked-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 400px; gap: 12px; }
+.locked-icon { width: 56px; height: 56px; border-radius: 14px; background: #EFF6FF; display: flex; align-items: center; justify-content: center; }
+.locked-icon .ic { font-size: 24px; color: #2563EB; }
+.locked-title { font-size: 15px; font-weight: 500; color: #0F1A2E; }
+.locked-sub { font-size: 13px; color: #64748B; text-align: center; max-width: 280px; line-height: 1.6; }
+.locked-badge { font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 20px; background: #F0FDF4; color: #15803D; }
+
+/* no desktop o contêiner do menu é uma coluna comum — nada muda */
+.app-nav-scroll { display: flex; flex-direction: column; flex: 0 0 auto; }
+
+/* ===================================================================
+   ===== MOBILE =======================================================
+   Tudo daqui pra baixo só vale em tela pequena.
+   O layout do computador continua exatamente como estava.
+   =================================================================== */
+@media (max-width: 860px) {
+
+  html { -webkit-text-size-adjust: 100%; }
+  body { overflow-x: hidden; }
+  .screen { min-height: 100svh; }
+
+  /* ---------- LANDING ---------- */
+  .lp-nav { padding: 0 16px; height: 54px; gap: 10px; }
+  .lp-nav-links { display: none; }
+  .lp-logo { min-width: 0; }
+
+  .lp-hero { padding: 36px 20px 32px; gap: 16px; }
+  .lp-badge { font-size: 10.5px; }
+  .lp-title { font-size: clamp(26px, 7.4vw, 34px); }
+  .lp-sub { font-size: 14px; line-height: 1.65; }
+  .lp-btns { flex-direction: column; width: 100%; max-width: 320px; gap: 8px; }
+  .lp-btns button {
+    width: 100%; display: inline-flex; align-items: center; justify-content: center;
+    gap: 7px; padding: 13px 18px; font-size: 14px;
+  }
+  .lp-stats { gap: 0; width: 100%; max-width: 360px; justify-content: space-between; }
+  .lp-stat-val { font-size: 20px; }
+  .lp-stat-label { font-size: 10px; }
+
+  .lp-preview { padding: 0 16px 40px; }
+  .lp-preview-inner { height: auto; padding: 16px; }
+  .lp-prev-sidebar { display: none; }
+  .lp-prev-main { padding-left: 0; }
+
+  .lp-modulos, .lp-cta { padding: 0 16px 40px; }
+  .lp-section-title { font-size: 22px; }
+  .lp-section-sub { font-size: 13px; }
+  .lp-mod-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .lp-mod-card { padding: 13px; }
+  .lp-cta-inner { padding: 32px 20px; }
+  .lp-cta-title { font-size: 22px; }
+
+  /* ---------- LOGIN ---------- */
+  #screen-login { padding: 20px; }
+  .login-card { width: 100%; max-width: 380px; padding: 26px 20px; gap: 20px; }
+  /* 16px impede o iPhone de dar aquele zoom sozinho ao tocar no campo */
+  .field-input { font-size: 16px; padding: 12px; }
+  .login-btn { padding: 13px; font-size: 14px; }
+  .role-btn { padding: 11px 5px; }
+
+  /* ---------- APP: a coluna lateral vira barra de cima ---------- */
+  #screen-app { flex-direction: column; }
+  .app-sidebar {
+    width: 100%; height: auto; position: sticky; top: 0; z-index: 40;
+    flex-direction: row; flex-wrap: wrap; align-items: center;
+    padding: 10px 14px 0; overflow: visible; gap: 10px;
+  }
+  .app-logo { order: 1; flex: 1 1 auto; min-width: 0; padding: 0; margin: 0; border-bottom: none; }
+  .app-logo-sub { display: none; }
+  .app-user { order: 2; flex: 0 0 auto; margin: 0; padding: 0; border-top: none; gap: 8px; }
+  .app-user-name { font-size: 11px; white-space: nowrap; }
+  .app-user-role { display: none; }
+  .app-user-avatar { width: 27px; height: 27px; font-size: 10px; }
+  .app-nav-label { display: none; }
+
+  /* menu vira uma fileira que corre pro lado */
+  .app-nav-scroll {
+    order: 3; flex: 0 0 100%; flex-direction: row; gap: 6px;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity;
+    margin: 0 -14px; padding: 9px 14px;
+    scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch;
+  }
+  .app-nav-scroll::-webkit-scrollbar { display: none; }
+  .app-nav-item {
+    flex: 0 0 auto; scroll-snap-align: center; white-space: nowrap;
+    padding: 9px 14px; font-size: 12.5px; border-radius: 999px;
+    border-right: none; background: rgba(255,255,255,0.06);
+  }
+  .app-nav-item.active { background: rgba(37,99,235,0.5); border-right: none; color: #fff; }
+  .app-nav-item.locked { background: rgba(255,255,255,0.03); }
+
+  /* a página volta a rolar sozinha, sem rolagem dentro de rolagem */
+  .app-main { width: 100%; height: auto; overflow: visible; }
+  .app-page { padding: 14px; }
+
+  /* ---------- CONTEÚDO ---------- */
+  .page-header { flex-wrap: wrap; gap: 8px; }
+  .card { padding: 13px 14px; }
+  .metrics-grid { grid-template-columns: 1fr 1fr !important; gap: 8px; }
+  .metric-value { font-size: 19px; }
+  .two-col { grid-template-columns: 1fr; }
+  .app-page div[style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+
+  .ob-phases { flex-wrap: wrap; gap: 8px; }
+  .ob-phase { flex: 1 1 calc(50% - 4px); padding: 10px 12px; }
+  .ob-task { padding: 13px 12px; gap: 11px; }
+  .bar-name { width: 74px; font-size: 10.5px; }
+
+  /* kanban vira carrossel: uma coluna por vez, arrastando pro lado */
+  .kanban-board {
+    display: flex; overflow-x: auto; gap: 10px;
+    margin: 0 -14px; padding: 0 14px 6px;
+    scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .kanban-board::-webkit-scrollbar { display: none; }
+  .kanban-col { flex: 0 0 80%; scroll-snap-align: start; min-height: 200px; }
+
+  .toast { left: 14px; right: 14px; bottom: 14px; justify-content: center; }
+  .locked-screen { height: 300px; padding: 0 20px; }
+}
+
+@media (max-width: 380px) {
+  .lp-mod-grid { grid-template-columns: 1fr; }
+  .metrics-grid { grid-template-columns: 1fr !important; }
+  .ob-phase { flex-basis: 100%; }
+  .app-user-name { display: none; }
+}
+
+/* ícones desenhados no próprio arquivo — o tamanho segue o font-size
+   e a cor segue o color, igual era com a fonte de ícones */
+.ic { width: 1em; height: 1em; flex-shrink: 0; vertical-align: -0.15em;
+      fill: none; stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round; }
+.ic-play { fill: currentColor; stroke: none; }
+
+/* ---- peças novas do protótipo funcional ---- */
+.integra { border-color: #BFDBFE; background: linear-gradient(#fff, #F8FBFF); }
+.integra-txt { font-size: 12px; color: #64748B; line-height: 1.6; margin-bottom: 10px; }
+.log-item { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 7px 0; border-top: 1px dashed #E2E8F0; }
+.log-txt { font-size: 11px; color: #0F1A2E; }
+.log-vazio { font-size: 12px; color: #94A3B8; line-height: 1.6; }
+.pessoa-row { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid #F1F5F9; cursor: pointer; }
+.pessoa-row:last-child { border-bottom: none; }
+.pessoa-nome { font-size: 13px; font-weight: 500; color: #0F1A2E; }
+.pessoa-cargo { font-size: 11px; color: #94A3B8; margin: 1px 0 5px; }
+.pessoa-pct { font-size: 13px; font-weight: 500; color: #0F1A2E; }
+.btn-voltar { font-size: 11px; color: #2563EB; background: none; border: none; padding: 0 0 12px; display: flex; align-items: center; gap: 6px; }
+.likert-bloco { margin-bottom: 14px; }
+.likert-nome { font-size: 12px; font-weight: 500; color: #0F1A2E; margin-bottom: 6px; }
+.likert { display: flex; gap: 4px; flex-wrap: wrap; }
+.likert-btn { flex: 1; min-width: 30px; padding: 8px 0; border-radius: 6px; border: 0.5px solid #E2E8F0;
+  background: #F8FAFC; font-size: 12px; color: #64748B; }
+.likert-btn:hover { border-color: #93C5FD; }
+.likert-btn.sel { background: #2563EB; border-color: #2563EB; color: #fff; font-weight: 500; }
+.btn-cheio { width: 100%; margin-top: 14px; padding: 12px; border-radius: 8px; background: #2563EB;
+  color: #fff; border: none; font-size: 13px; font-weight: 500; }
+.aviso { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; color: #0F1A2E; }
+.trilha-topo { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
+.trilha-nome { font-size: 13px; font-weight: 500; color: #0F1A2E; }
+.trilha-meta { font-size: 11px; color: #94A3B8; margin-top: 1px; }
+.modulos { margin-top: 10px; }
+.mod-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid #F1F5F9; cursor: pointer; }
+.mod-nome { font-size: 12px; color: #0F1A2E; flex: 1; }
+.mod-nome.done { text-decoration: line-through; color: #94A3B8; }
+.mod-acao { font-size: 10px; color: #2563EB; display: flex; align-items: center; gap: 4px; }
+.cert-row { display: flex; align-items: center; gap: 11px; padding: 9px 0; border-bottom: 1px solid #F1F5F9; }
+.cert-row:last-child { border-bottom: none; }
+.meta-row { padding: 9px 0; border-bottom: 1px solid #F1F5F9; }
+.meta-row:last-child { border-bottom: none; }
+.meta-nome { font-size: 12px; color: #0F1A2E; }
+.meta-pct { font-size: 11px; font-weight: 500; }
+.meta-prazo { font-size: 10px; color: #94A3B8; }
+.chip-acao { font-size: 10px; font-weight: 500; padding: 4px 10px; border-radius: 20px;
+  background: #EFF6FF; color: #1D4ED8; cursor: pointer; white-space: nowrap; }
+.chip-acao:hover { background: #DBEAFE; }
+.cand-acoes { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 7px; }
+.mini { font-size: 10px; padding: 5px 9px; border-radius: 6px; border: 0.5px solid #E2E8F0; background: #fff; color: #64748B; }
+.mini.forte { background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8; font-weight: 500; }
+.mini:hover { border-color: #93C5FD; }
+.col-vazia { font-size: 10px; color: #CBD5E1; text-align: center; padding: 20px 0; }
+@media (max-width: 860px) {
+  .likert-btn { min-width: 26px; padding: 9px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== ÍCONES =====
+     Desenhados dentro do próprio arquivo: não dependem de internet
+     nem de biblioteca externa, então não somem mais. -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3"/><path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3"/><circle cx="15" cy="9" r="1"/></symbol>
+<symbol id="i-mood-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M9.5 15a3.5 3.5 0 0 0 5 0"/></symbol>
+<symbol id="i-school" viewBox="0 0 24 24"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></symbol>
+<symbol id="i-chart-bar" viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="4" y="12" width="4" height="7" rx="1"/><rect x="10" y="8" width="4" height="11" rx="1"/><rect x="16" y="4" width="4" height="15" rx="1"/></symbol>
+<symbol id="i-door-exit" viewBox="0 0 24 24"><path d="M13 12v.01"/><path d="M3 21h18"/><path d="M5 21v-16a2 2 0 0 1 2 -2h7.5"/><path d="M17 13.5v7.5"/><path d="M14 7h7"/><path d="M18 4l3 3l-3 3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-5a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h5a2 2 0 0 0 2 -2v-2"/><path d="M9 12h12"/><path d="M18 9l3 3l-3 3"/></symbol>
+<symbol id="i-messages" viewBox="0 0 24 24"><path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10"/><path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2"/></symbol>
+<symbol id="i-player-play" viewBox="0 0 24 24"><path d="M7 4v16l13 -8z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+<symbol id="i-presentation" viewBox="0 0 24 24"><path d="M3 4h18"/><path d="M4 4v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1 -1v-10"/><path d="M12 15v5"/><path d="M9 20h6"/><path d="M8 11l2.5 -2.5l2 2l3.5 -3.5"/></symbol>
+<symbol id="i-road" viewBox="0 0 24 24"><path d="M4 19l4 -14"/><path d="M20 19l-4 -14"/><path d="M12 5v2"/><path d="M12 11v2"/><path d="M12 17v2"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><path d="M9 12l2 2l4 -4"/></symbol>
+<symbol id="i-certificate" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.4l-1.5 6.6l5 -3l5 3l-1.5 -6.6"/></symbol>
+<symbol id="i-device-analytics" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M7 20h10"/><path d="M9 16v4"/><path d="M15 16v4"/><path d="M7 12l3 -3l2 2l3 -4"/></symbol>
+</svg>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span id="toast-text"></span></div>
+
+<!-- ===== LANDING ===== -->
+<div class="screen active" id="screen-landing">
+  <nav class="lp-nav">
+    <div class="lp-logo">
+      <div class="logo-mark">
+        <span style="background:#60A5FA;"></span><span style="background:#3B82F6;opacity:0.5;"></span>
+        <span style="background:#3B82F6;opacity:0.5;"></span><span style="background:#60A5FA;"></span>
+      </div>
+      <div class="logo-word">gente<em>q</em></div>
+    </div>
+    <div class="lp-nav-links">
+      <button class="lp-nav-link" data-alvo=".lp-modulos">Módulos</button>
+      <button class="lp-nav-link" data-alvo=".lp-preview">Para empresas</button>
+      <button class="lp-nav-link" data-alvo=".lp-cta">Preços</button>
+    </div>
+    <button class="btn-primary" onclick="goTo('login')">Começar grátis</button>
+  </nav>
+
+  <div class="lp-hero">
+    <div class="lp-badge"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg> Plataforma modular de RH</div>
+    <div class="lp-title">Toda a jornada do colaborador em <em>um só lugar</em></div>
+    <div class="lp-sub">Do primeiro dia até o desligamento — onboarding, clima, T&D, desempenho e muito mais. A Genteq conecta tudo que o seu RH precisa.</div>
+    <div class="lp-btns">
+      <button class="btn-primary" onclick="goTo('login')"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg> Começar grátis</button>
+      <button class="btn-secondary" onclick="goTo('login')">Ver demonstração</button>
+    </div>
+    <div class="lp-stats">
+      <div><div class="lp-stat-val">7</div><div class="lp-stat-label">módulos integrados</div></div>
+      <div><div class="lp-stat-val">100%</div><div class="lp-stat-label">feito para o Brasil</div></div>
+      <div><div class="lp-stat-val">1</div><div class="lp-stat-label">plataforma, tudo junto</div></div>
+    </div>
+  </div>
+
+  <div class="lp-preview">
+    <div class="lp-preview-inner">
+      <div class="lp-prev-sidebar">
+        <div class="lp-prev-logo">
+          <div class="lp-prev-logo-mark">
+            <span style="background:#60A5FA;"></span><span style="background:#3B82F6;opacity:0.5;"></span>
+            <span style="background:#3B82F6;opacity:0.5;"></span><span style="background:#60A5FA;"></span>
+          </div>
+          <div class="lp-prev-logo-text">gente<em>q</em></div>
+        </div>
+        <div class="lp-prev-nav active"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg> Onboarding</div>
+        <div class="lp-prev-nav"><svg class="ic" aria-hidden="true"><use href="#i-mood-smile"/></svg> Clima</div>
+        <div class="lp-prev-nav"><svg class="ic" aria-hidden="true"><use href="#i-school"/></svg> T&D</div>
+        <div class="lp-prev-nav"><svg class="ic" aria-hidden="true"><use href="#i-chart-bar"/></svg> Desempenho</div>
+        <div class="lp-prev-nav"><svg class="ic" aria-hidden="true"><use href="#i-door-exit"/></svg> Offboarding</div>
+        <div class="lp-prev-nav"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> Banco de horas</div>
+        <div class="lp-prev-nav"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> R&S</div>
+      </div>
+      <div class="lp-prev-main">
+        <div><div class="lp-prev-title">Bom dia, Lucas!</div><div class="lp-prev-sub">Dia 2 de 30 · Semana 2 em andamento</div></div>
+        <div class="lp-prev-metrics">
+          <div class="lp-prev-metric"><div class="lp-prev-metric-val">42%</div><div class="lp-prev-metric-label">Progresso</div></div>
+          <div class="lp-prev-metric"><div class="lp-prev-metric-val">2/6</div><div class="lp-prev-metric-label">Tarefas feitas</div></div>
+          <div class="lp-prev-metric"><div class="lp-prev-metric-val">Sem. 2</div><div class="lp-prev-metric-label">Fase atual</div></div>
+        </div>
+        <div class="lp-prev-tasks">
+          <div class="lp-prev-task"><div class="lp-prev-check done"></div><span class="lp-prev-task-name done">Preencher ficha de dados pessoais</span><span class="lp-prev-tag tag-rh-dark">RH</span></div>
+          <div class="lp-prev-task"><div class="lp-prev-check done"></div><span class="lp-prev-task-name done">Assistir vídeo de boas-vindas</span><span class="lp-prev-tag tag-rh-dark">RH</span></div>
+          <div class="lp-prev-task"><div class="lp-prev-check"></div><span class="lp-prev-task-name">Configurar acesso ao e-mail corporativo</span><span class="lp-prev-tag tag-ti-dark">TI</span></div>
+          <div class="lp-prev-task"><div class="lp-prev-check"></div><span class="lp-prev-task-name">Reunião de alinhamento com o gestor</span><span class="lp-prev-tag tag-g-dark">Gestor</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lp-modulos">
+    <div class="lp-section-badge">Módulos</div>
+    <div class="lp-section-title">Ative o que precisar, quando precisar</div>
+    <div class="lp-section-sub">Comece pelo Onboarding e vá expandindo conforme a empresa cresce.</div>
+    <div class="lp-mod-grid">
+      <div class="lp-mod-card"><div class="lp-mod-icon" style="background:#EFF6FF;"><svg class="ic" style="color:#1D4ED8;" aria-hidden="true"><use href="#i-rocket"/></svg></div><div class="lp-mod-nome">Onboarding</div><div class="lp-mod-desc">Trilhas de integração, checklists e acompanhamento do novo colaborador.</div><div class="lp-mod-badge badge-mvp">MVP ativo</div></div>
+      <div class="lp-mod-card"><div class="lp-mod-icon" style="background:#F0FDF4;"><svg class="ic" style="color:#15803D;" aria-hidden="true"><use href="#i-mood-smile"/></svg></div><div class="lp-mod-nome">Clima organizacional</div><div class="lp-mod-desc">Pesquisas de engajamento, eNPS e análise de sentimento automática.</div><div class="lp-mod-badge badge-soon">Em breve</div></div>
+      <div class="lp-mod-card"><div class="lp-mod-icon" style="background:#FFFBEB;"><svg class="ic" style="color:#B45309;" aria-hidden="true"><use href="#i-school"/></svg></div><div class="lp-mod-nome">T&D</div><div class="lp-mod-desc">Trilhas de aprendizagem, cursos obrigatórios e emissão de certificados.</div><div class="lp-mod-badge badge-soon">Em breve</div></div>
+      <div class="lp-mod-card"><div class="lp-mod-icon" style="background:#F5F3FF;"><svg class="ic" style="color:#6D28D9;" aria-hidden="true"><use href="#i-chart-bar"/></svg></div><div class="lp-mod-nome">Desempenho</div><div class="lp-mod-desc">Ciclos de avaliação, metas, PDI e feedback 360°.</div><div class="lp-mod-badge badge-soon">Em breve</div></div>
+      <div class="lp-mod-card"><div class="lp-mod-icon" style="background:#FEF2F2;"><svg class="ic" style="color:#B91C1C;" aria-hidden="true"><use href="#i-door-exit"/></svg></div><div class="lp-mod-nome">Offboarding</div><div class="lp-mod-desc">Desligamentos humanizados, entrevista de saída e gestão de devoluções.</div><div class="lp-mod-badge badge-soon">Em breve</div></div>
+      <div class="lp-mod-card"><div class="lp-mod-icon" style="background:#F0FDF4;"><svg class="ic" style="color:#15803D;" aria-hidden="true"><use href="#i-clock"/></svg></div><div class="lp-mod-nome">Banco de horas</div><div class="lp-mod-desc">Controle de jornada, saldo em tempo real e solicitações de compensação.</div><div class="lp-mod-badge badge-soon">Em breve</div></div>
+      <div class="lp-mod-card"><div class="lp-mod-icon" style="background:#EFF6FF;"><svg class="ic" style="color:#1D4ED8;" aria-hidden="true"><use href="#i-users"/></svg></div><div class="lp-mod-nome">R&S</div><div class="lp-mod-desc">Pipeline de candidatos, triagem inteligente e match automático por vaga.</div><div class="lp-mod-badge badge-soon">Em breve</div></div>
+      <div class="lp-mod-card" style="border-style:dashed;background:#F8FAFC;justify-content:center;align-items:center;text-align:center;gap:6px;display:flex;flex-direction:column;"><svg class="ic" style="font-size:20px;color:#CBD5E1;" aria-hidden="true"><use href="#i-plus"/></svg><div style="font-size:12px;color:#94A3B8;">Mais módulos chegando</div></div>
+    </div>
+  </div>
+
+  <div class="lp-cta">
+    <div class="lp-cta-inner">
+      <div class="lp-cta-title">Pronto pra transformar o RH da sua empresa com a <em>Genteq</em>?</div>
+      <div class="lp-cta-sub">Comece pelo módulo de Onboarding gratuitamente e expanda no seu ritmo.</div>
+      <button class="btn-primary" onclick="goTo('login')" style="padding:11px 28px;font-size:13px;"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg> Começar grátis agora</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOGIN ===== -->
+<div class="screen" id="screen-login">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-mark">
+        <span style="background:#60A5FA;"></span><span style="background:#3B82F6;opacity:0.5;"></span>
+        <span style="background:#3B82F6;opacity:0.5;"></span><span style="background:#60A5FA;"></span>
+      </div>
+      <div class="logo-word" style="font-size:18px;">gente<em>q</em></div>
+    </div>
+    <div>
+      <div class="login-title">Bem-vindo de volta</div>
+      <div class="login-sub">Entre com sua conta para continuar</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <div style="font-size:11px;font-weight:500;color:#64748B;margin-bottom:4px;">Entrar como</div>
+      <div class="login-roles">
+        <div class="role-btn active" id="role-colab" onclick="selectRole('colaborador')"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> Colaborador</div>
+        <div class="role-btn" id="role-rh" onclick="selectRole('rh')"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg> RH</div>
+        <div class="role-btn" id="role-gestor" onclick="selectRole('gestor')"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Gestor</div>
+      </div>
+    </div>
+    <div class="login-fields">
+      <div>
+        <div class="field-label">E-mail</div>
+        <input class="field-input" id="campo-email" type="email" value="lucas@empresa.com.br">
+      </div>
+      <div>
+        <div class="field-label">Senha</div>
+        <input class="field-input" type="password" placeholder="••••••••" value="12345678">
+      </div>
+    </div>
+    <button class="login-btn" onclick="doLogin()">Entrar na plataforma →</button>
+    <div class="login-footer">Não tem conta? <a onclick="goTo('login')">Fale com a Genteq</a></div>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div class="screen" id="screen-app">
+  <aside class="app-sidebar">
+    <div class="app-logo">
+      <div class="app-logo-mark">
+        <span style="background:#60A5FA;"></span><span style="background:#3B82F6;opacity:0.5;"></span>
+        <span style="background:#3B82F6;opacity:0.5;"></span><span style="background:#60A5FA;"></span>
+      </div>
+      <div>
+        <div class="app-logo-word">gente<em>q</em></div>
+        <div class="app-logo-sub">plataforma de RH</div>
+      </div>
+    </div>
+    <div class="app-nav-label">Módulos</div>
+    <div class="app-nav-scroll">
+    <div class="app-nav-item active" id="nav-onboarding" onclick="openPage('onboarding')"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg> Onboarding</div>
+    <div class="app-nav-item" id="nav-clima" onclick="openPage('clima')"><svg class="ic" aria-hidden="true"><use href="#i-mood-smile"/></svg> Clima</div>
+    <div class="app-nav-item" id="nav-td" onclick="openPage('td')"><svg class="ic" aria-hidden="true"><use href="#i-school"/></svg> T&D</div>
+    <div class="app-nav-item" id="nav-desempenho" onclick="openPage('desempenho')"><svg class="ic" aria-hidden="true"><use href="#i-chart-bar"/></svg> Desempenho</div>
+    <div class="app-nav-item" id="nav-offboarding" onclick="openPage('offboarding')"><svg class="ic" aria-hidden="true"><use href="#i-door-exit"/></svg> Offboarding</div>
+    <div class="app-nav-item" id="nav-banco" onclick="openPage('banco')"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> Banco de horas</div>
+    <div class="app-nav-item" id="nav-rs" onclick="openPage('rs')"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> R&S</div>
+    </div>
+    <div class="app-user">
+      <div class="app-user-avatar" id="user-avatar">LM</div>
+      <div>
+        <div class="app-user-name" id="user-name">Lucas Mendes</div>
+        <div class="app-user-role" id="user-role">Colaborador</div>
+      </div>
+      <div class="app-logout" onclick="goTo('landing')" title="Sair"><svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg></div>
+    </div>
+  </aside>
+
+
+  <main class="app-main">
+    <div class="app-page active" id="page-onboarding"></div>
+    <div class="app-page" id="page-clima"></div>
+    <div class="app-page" id="page-td"></div>
+    <div class="app-page" id="page-desempenho"></div>
+    <div class="app-page" id="page-rs"></div>
+    <div class="app-page" id="page-offboarding"></div>
+    <div class="app-page" id="page-banco"></div>
+    <div class="app-page" id="page-bloqueado">
+      <div class="locked-screen">
+        <div class="locked-icon"><svg class="ic" style="font-size:24px"><use href="#i-clock"/></svg></div>
+        <div class="locked-title">Módulo em desenvolvimento</div>
+        <div class="locked-sub">Este módulo entra na Fase 3 do roadmap. A estrutura de dados já está pronta para recebê-lo.</div>
+        <div class="locked-badge">Em breve</div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+/* =====================================================================
+   GENTEQ — protótipo funcional
+   ---------------------------------------------------------------------
+   Tudo o que a tela mostra sai deste objeto ESTADO. Nenhum número está
+   escrito no HTML: as telas são desenhadas a partir daqui.
+   Trocar o estado -> redesenhar -> a tela muda. É o mesmo desenho que
+   um front-end de verdade teria, só que sem servidor e sem banco.
+
+   Os módulos se conversam: o que acontece num altera o outro.
+     R&S (contratou) ---------> Onboarding (cria a jornada da pessoa)
+     Onboarding (100%) -------> Clima (libera pesquisa)
+                              -> T&D (matricula na trilha obrigatória)
+                              -> Desempenho (cria meta de experiência)
+     Clima (nota baixa) ------> T&D (sugere trilha para a dimensão fraca)
+     T&D (trilha concluída) --> Desempenho (conclui a meta ligada a ela)
+   ===================================================================== */
+
+const ESTADO = {
+  papel: 'colaborador',          // colaborador | rh | gestor
+  euId: 'lucas',
+
+  pessoas: [
+    { id:'lucas',   nome:'Lucas Mendes',   ini:'LM', cargo:'Analista de Marketing',  gestor:'carlos', dia:2,  cor:'#EFF6FF|#1D4ED8' },
+    { id:'juliana', nome:'Juliana Alves',  ini:'JA', cargo:'Assistente Financeiro',  gestor:'carlos', dia:11, cor:'#F0FDF4|#15803D' },
+    { id:'rafael',  nome:'Rafael Pinto',   ini:'RP', cargo:'Desenvolvedor Júnior',   gestor:'carlos', dia:24, cor:'#FFFBEB|#B45309' }
+  ],
+
+  /* ---------- ONBOARDING ---------- */
+  fases: ['Pré-entrada','Semana 1','Semana 2','Mês 1'],
+  tarefas: [
+    { id:1,  pessoa:'lucas', fase:'Semana 1', area:'RH',     nome:'Preencher ficha de dados pessoais',      meta:'Concluído ontem',      feita:true  },
+    { id:2,  pessoa:'lucas', fase:'Semana 1', area:'RH',     nome:'Assistir vídeo de boas-vindas',          meta:'Concluído ontem',      feita:true  },
+    { id:3,  pessoa:'lucas', fase:'Semana 2', area:'TI',     nome:'Configurar acesso ao e-mail corporativo',meta:'Prazo: hoje',          feita:false },
+    { id:4,  pessoa:'lucas', fase:'Semana 2', area:'Gestor', nome:'Reunião de alinhamento com o gestor',    meta:'Agendado para 14h00',  feita:false },
+    { id:5,  pessoa:'lucas', fase:'Semana 2', area:'RH',     nome:'Leitura do manual de cultura',           meta:'Prazo: amanhã',        feita:false },
+    { id:6,  pessoa:'lucas', fase:'Mês 1',    area:'Gestor', nome:'Apresentação para o time de marketing',  meta:'Prazo: esta semana',   feita:false },
+    { id:7,  pessoa:'juliana', fase:'Semana 1', area:'RH',   nome:'Preencher ficha de dados pessoais',      meta:'Concluído',            feita:true  },
+    { id:8,  pessoa:'juliana', fase:'Semana 2', area:'TI',   nome:'Acesso ao sistema financeiro',           meta:'Prazo: hoje',          feita:true  },
+    { id:9,  pessoa:'juliana', fase:'Mês 1',   area:'Gestor',nome:'Primeiro fechamento acompanhado',        meta:'Prazo: sexta',         feita:false },
+    { id:10, pessoa:'rafael', fase:'Semana 1', area:'RH',    nome:'Preencher ficha de dados pessoais',      meta:'Concluído',            feita:true  },
+    { id:11, pessoa:'rafael', fase:'Semana 2', area:'TI',    nome:'Setup da máquina e repositórios',        meta:'Concluído',            feita:true  },
+    { id:12, pessoa:'rafael', fase:'Mês 1',   area:'Gestor', nome:'Primeiro deploy acompanhado',            meta:'Concluído',            feita:true  }
+  ],
+
+  /* ---------- CLIMA ---------- */
+  clima: {
+    dimensoes: [
+      { id:'lideranca',    nome:'Liderança',    soma:252, votos:30 },
+      { id:'cultura',      nome:'Cultura',      soma:237, votos:30 },
+      { id:'crescimento',  nome:'Crescimento',  soma:216, votos:30 },
+      { id:'comunicacao',  nome:'Comunicação',  soma:204, votos:30 },
+      { id:'beneficios',   nome:'Benefícios',   soma:195, votos:30 },
+      { id:'remuneracao',  nome:'Remuneração',  soma:174, votos:30 }
+    ],
+    enps: { promotores:19, neutros:8, detratores:3 },
+    liberadaPara: ['juliana','rafael'],   // quem já pode responder
+    respondeu: [],
+    comentarios: [
+      { autor:'Anônimo', texto:'O onboarding melhorou muito, cheguei sabendo o que fazer.', quando:'há 2 dias', cor:'#EFF6FF|#1D4ED8' },
+      { autor:'Anônimo', texto:'Faltam trilhas de formação para quem quer virar liderança.', quando:'há 4 dias', cor:'#FFFBEB|#B45309' }
+    ]
+  },
+
+  /* ---------- T&D ---------- */
+  trilhas: [
+    { id:'integracao', nome:'Trilha de integração', area:'Obrigatória', matriculados:['lucas','juliana','rafael'],
+      modulos:[ {nome:'Quem somos e como trabalhamos', feito:true}, {nome:'Ferramentas do dia a dia', feito:true},
+                {nome:'Política de segurança da informação', feito:false}, {nome:'Código de conduta', feito:false} ] },
+    { id:'marketing', nome:'Marketing digital na prática', area:'Marketing', matriculados:['lucas'],
+      modulos:[ {nome:'Fundamentos de tráfego pago', feito:true}, {nome:'Métricas que importam', feito:false},
+                {nome:'Google Ads do zero', feito:false} ] }
+  ],
+  certificados: [],
+
+  /* ---------- DESEMPENHO ---------- */
+  desempenho: {
+    ciclo:'2025.2',
+    notaAnterior:8.4,
+    metas: [
+      { id:1, pessoa:'lucas', nome:'Aumentar leads orgânicos',  progresso:100, prazo:'Concluída · jun 2025' },
+      { id:2, pessoa:'lucas', nome:'Reduzir CAC em 15%',        progresso:68,  prazo:'Prazo: set 2025' },
+      { id:3, pessoa:'lucas', nome:'Certificação Google Ads',   progresso:40,  prazo:'Prazo: ago 2025', trilha:'marketing' }
+    ],
+    avaliacoes: [
+      { de:'Carlos Mota',   papel:'Gestor direto', feita:true  },
+      { de:'Priya Ramos',   papel:'Par de equipe', feita:true  },
+      { de:'Felipe Souza',  papel:'Par de equipe', feita:false },
+      { de:'Autoavaliação', papel:'Você',          feita:false }
+    ]
+  },
+
+  /* ---------- R&S ---------- */
+  rs: {
+    etapas:['Triagem','Entrevista','Teste técnico','Proposta'],
+    candidatos: [
+      { id:1, nome:'Marina Costa',    ini:'MC', vaga:'Analista de Marketing Jr', etapa:0, score:88, tags:['Google Ads','SEO'],      cor:'#EFF6FF|#1D4ED8' },
+      { id:2, nome:'Diego Almeida',   ini:'DA', vaga:'Analista de Marketing Jr', etapa:0, score:71, tags:['Social Media'],          cor:'#F0FDF4|#15803D' },
+      { id:3, nome:'Beatriz Nunes',   ini:'BN', vaga:'Assistente de RH',         etapa:1, score:92, tags:['DP','Recrutamento'],     cor:'#FFFBEB|#B45309' },
+      { id:4, nome:'Thiago Barros',   ini:'TB', vaga:'Desenvolvedor Jr',         etapa:2, score:84, tags:['JavaScript','React'],    cor:'#FEF2F2|#B91C1C' },
+      { id:5, nome:'Camila Ferraz',   ini:'CF', vaga:'Assistente de RH',         etapa:3, score:90, tags:['Onboarding'],            cor:'#EFF6FF|#1D4ED8' }
+    ]
+  },
+
+  /* ---------- OFFBOARDING ---------- */
+  offboarding: {
+    desligamentos: [
+      { id:1, nome:'Rafael Martins', ini:'RM', cargo:'Analista de Vendas', area:'Comercial',
+        cor:'#FEF2F2|#B91C1C', ultimoDia:'31/07/2025', tempo:'2 anos e 4 meses',
+        tipo:'Pedido pelo colaborador', diasRestantes:7,
+        checklist:[
+          { nome:'Carta de demissão assinada', resp:'RH', feita:true },
+          { nome:'Entrevista de saída realizada', resp:'RH', feita:true },
+          { nome:'Passagem de bastão ao gestor', resp:'Gestor', feita:true },
+          { nome:'Devolução de equipamentos', resp:'TI', feita:false },
+          { nome:'Revogar acessos e sistemas', resp:'TI', feita:false },
+          { nome:'Acerto financeiro e rescisão', resp:'Financeiro', feita:false }
+        ],
+        entrevista:[
+          { pergunta:'Por que decidiu sair?', resp:'Recebi uma proposta com melhor remuneração e crescimento mais claro.', sentimento:'neutro' },
+          { pergunta:'O que mais gostou?', resp:'A cultura do time e a autonomia que recebi para trabalhar.', sentimento:'positivo' },
+          { pergunta:'O que poderíamos melhorar?', resp:'Plano de carreira mais estruturado e comunicação sobre remuneração.', sentimento:'negativo' }
+        ]
+      }
+    ]
+  },
+
+  /* ---------- BANCO DE HORAS ---------- */
+  bancoHoras: {
+    saldo: 380,   // em minutos
+    esperadoMes: 9600,  // 160h em minutos
+    trabalhadoMes: 9980,
+    compensadoMes: 480,
+    dias: [
+      { nome:'Seg 07', entrada:'09:00', saida:'18:00', delta:0 },
+      { nome:'Ter 08', entrada:'08:30', saida:'19:00', delta:90 },
+      { nome:'Qua 09', entrada:'10:00', saida:'17:45', delta:-75 },
+      { nome:'Qui 10', entrada:'08:45', saida:'18:25', delta:40 },
+      { nome:'Hoj 11', entrada:'08:40', saida:'18:00', delta:20 }
+    ],
+    solicitacoes: [
+      { tipo:'Folga', descricao:'Folga — 14/07 (seg)', detalhe:'Solicitado em 01/07 · 8h', status:'aprovado' },
+      { tipo:'Saída antecipada', descricao:'Saída antecipada — 18/07', detalhe:'Solicitado em 10/07 · 2h', status:'pendente' },
+      { tipo:'Compensação', descricao:'Home office extra — 22/07', detalhe:'Solicitado em 08/07', status:'negado' }
+    ],
+    historico: [
+      { data:'11/07', desc:'Jornada regular', delta:20 },
+      { data:'10/07', desc:'Jornada regular', delta:40 },
+      { data:'09/07', desc:'Saída antecipada', delta:-75 },
+      { data:'08/07', desc:'Hora extra aprovada', delta:90 },
+      { data:'07/07', desc:'Jornada regular', delta:0 },
+      { data:'04/07', desc:'Compensação folga', delta:-480 }
+    ]
+  },
+
+  /* registro do que um módulo mandou pro outro — é o que a gente mostra */
+  integracoes: []
+};
+
+/* =====================================================================
+   AJUDANTES
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pessoa = id => ESTADO.pessoas.find(p => p.id === id);
+const eu = () => pessoa(ESTADO.euId);
+const cores = p => p.cor.split('|');
+const icone = (n, estilo='') => `<svg class="ic"${estilo ? ` style="${estilo}"` : ''}><use href="#i-${n}"/></svg>`;
+const nota = d => d.votos ? d.soma / d.votos : 0;
+const num = n => n.toLocaleString('pt-BR', { minimumFractionDigits:1, maximumFractionDigits:1 });
+
+function progressoDe(pid) {
+  const t = ESTADO.tarefas.filter(x => x.pessoa === pid);
+  if (!t.length) return 0;
+  return Math.round(t.filter(x => x.feita).length / t.length * 100);
+}
+function meuTime() {
+  return ESTADO.pessoas.filter(p => ESTADO.papel === 'rh' || p.gestor === 'carlos');
+}
+function registrar(origem, destino, texto) {
+  ESTADO.integracoes.unshift({ origem, destino, texto, quando:'agora' });
+  mostrarToast(origem + ' → ' + destino + ': ' + texto);
+}
+
+function barra(pct, cor) {
+  return `<div class="prog-bar-wrap"><div class="prog-bar-fill" style="width:${pct}%;background:${cor || '#2563EB'}"></div></div>`;
+}
+function corDaNota(n) { return n >= 8 ? '#22C55E' : n >= 7 ? '#2563EB' : n >= 6 ? '#F59E0B' : '#EF4444'; }
+
+function cabecalho(titulo, sub, extra) {
+  return `<div class="page-header"><div><div class="page-title">${titulo}</div>
+    <div class="page-sub">${sub}</div></div>${extra || ''}</div>`;
+}
+function metricas(lista) {
+  return `<div class="metrics-grid" style="grid-template-columns:repeat(${lista.length},1fr)">` +
+    lista.map(m => `<div class="metric-card"><div class="metric-label">${m.rot}</div>
+      <div class="metric-value">${m.val}</div>
+      <div class="metric-sub ${m.up ? 'up' : ''}">${m.sub}</div></div>`).join('') + `</div>`;
+}
+function painelIntegracao(texto) {
+  const eventos = ESTADO.integracoes.slice(0, 4);
+  return `<div class="card integra">
+    <div class="card-title">${icone('shield-check', 'color:#2563EB')} Dados que se conversam</div>
+    <div class="integra-txt">${texto}</div>
+    ${eventos.length ? eventos.map(e => `<div class="log-item">
+        <span class="pill pill-blue">${e.origem}</span>${icone('logout','font-size:12px;color:#94A3B8')}
+        <span class="pill pill-green">${e.destino}</span>
+        <span class="log-txt">${esc(e.texto)}</span></div>`).join('')
+      : `<div class="log-vazio">Nenhuma integração disparada ainda. Conclua uma tarefa, responda a pesquisa ou contrate um candidato para ver os módulos conversando.</div>`}
+  </div>`;
+}
+
+/* =====================================================================
+   MÓDULO 1 — ONBOARDING
+   ===================================================================== */
+function telaOnboarding() {
+  return ESTADO.papel === 'colaborador' ? onboardingPessoal(ESTADO.euId) : onboardingGestao();
+}
+
+function onboardingPessoal(pid) {
+  const p = pessoa(pid);
+  const tarefas = ESTADO.tarefas.filter(t => t.pessoa === pid);
+  const feitas = tarefas.filter(t => t.feita).length;
+  const pct = progressoDe(pid);
+  const faseAtual = tarefas.find(t => !t.feita)?.fase || ESTADO.fases[ESTADO.fases.length - 1];
+  const voltar = ESTADO.papel === 'colaborador' ? '' :
+    `<button class="btn-voltar" onclick="verPessoa(null)">${icone('logout','font-size:13px')} Voltar</button>`;
+
+  const fases = ESTADO.fases.map(f => {
+    const daFase = tarefas.filter(t => t.fase === f);
+    const ok = daFase.filter(t => t.feita).length;
+    return `<div class="ob-phase ${f === faseAtual ? 'current' : ''}">
+      <div class="ob-phase-label">${f}</div>
+      <div class="ob-phase-name">${ok}/${daFase.length}</div>
+      <div class="ob-phase-count">${daFase.length ? Math.round(ok / daFase.length * 100) : 0}% concluído</div></div>`;
+  }).join('');
+
+  const lista = tarefas.map(t => `<div class="ob-task" onclick="alternarTarefa(${t.id})">
+      <div class="ob-task-check ${t.feita ? 'done' : ''}"></div>
+      <div style="flex:1">
+        <div class="ob-task-name ${t.feita ? 'done' : ''}">${esc(t.nome)}</div>
+        <div class="ob-task-meta">${esc(t.meta)}</div>
+      </div>
+      <span class="pill ${t.area === 'RH' ? 'pill-blue' : t.area === 'TI' ? 'pill-amber' : 'pill-green'}">${t.area}</span>
+    </div>`).join('');
+
+  return voltar + cabecalho(
+      ESTADO.papel === 'colaborador' ? 'Bom dia, ' + p.nome.split(' ')[0] + '!' : p.nome,
+      ESTADO.papel === 'colaborador' ? 'Seu dia ' + p.dia + ' na empresa. Veja o que te espera hoje.' : p.cargo,
+      `<div class="day-badge">Dia ${p.dia} de 30</div>`) +
+    `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span class="card-title" style="margin:0">Progresso da integração</span>
+        <span style="font-size:20px;font-weight:500">${pct}%</span>
+      </div>
+      ${barra(pct)}
+      <div class="step-dots">${ESTADO.fases.map(f => {
+        const d = tarefas.filter(t => t.fase === f);
+        const done = d.length && d.every(t => t.feita);
+        return `<div class="step-dot ${done ? 'done' : f === faseAtual ? 'active' : ''}"></div>`;
+      }).join('')}</div>
+      <div style="font-size:11px;color:#94A3B8;margin-top:8px">${feitas} de ${tarefas.length} tarefas concluídas · fase atual: ${faseAtual}</div>
+    </div>
+    <div class="ob-phases">${fases}</div>
+    <div class="section-header"><span class="card-title" style="margin:0">Suas tarefas</span>
+      <span class="section-link">toque para marcar</span></div>
+    ${lista}` +
+    painelIntegracao('Quando este onboarding chegar a 100%, a plataforma libera a pesquisa de clima da pessoa, matricula ela na trilha obrigatória do T&D e abre a meta de período de experiência no Desempenho — sem ninguém digitar nada.');
+}
+
+function onboardingGestao() {
+  const time = meuTime();
+  const medio = Math.round(time.reduce((s, p) => s + progressoDe(p.id), 0) / (time.length || 1));
+  const atrasadas = ESTADO.tarefas.filter(t => !t.feita && /hoje|sexta/.test(t.meta)).length;
+
+  return cabecalho(ESTADO.papel === 'rh' ? 'Onboardings em andamento' : 'Integração do time',
+      ESTADO.papel === 'rh' ? 'Todas as pessoas em período de integração.' : 'Pessoas que se reportam a você.') +
+    metricas([
+      { rot:'Pessoas integrando', val:time.length, sub:'no período de 30 dias' },
+      { rot:'Progresso médio',    val:medio + '%', sub:'do checklist total', up:true },
+      { rot:'Tarefas vencendo',   val:atrasadas,   sub:'precisam de atenção' }
+    ]) +
+    `<div class="card"><div class="card-title">Pessoas</div>` +
+    time.map(p => {
+      const pct = progressoDe(p.id);
+      const [bg, fg] = cores(p);
+      return `<div class="pessoa-row" onclick="verPessoa('${p.id}')">
+        <div class="comment-avatar" style="background:${bg};color:${fg}">${p.ini}</div>
+        <div style="flex:1;min-width:0">
+          <div class="pessoa-nome">${esc(p.nome)}</div>
+          <div class="pessoa-cargo">${esc(p.cargo)} · dia ${p.dia}</div>
+          ${barra(pct, pct === 100 ? '#22C55E' : '#2563EB')}
+        </div>
+        <div class="pessoa-pct">${pct}%</div>
+      </div>`;
+    }).join('') + `</div>` +
+    painelIntegracao('Cada pessoa desta lista pode ter chegado do módulo de R&S: ao mover um candidato para "Contratado", a jornada de onboarding dele é criada aqui automaticamente.');
+}
+
+function alternarTarefa(id) {
+  const t = ESTADO.tarefas.find(x => x.id === id);
+  if (!t || t.feita) return;
+  t.feita = true;
+  t.meta = 'Concluído agora';
+  const pct = progressoDe(t.pessoa);
+  if (pct === 100) concluirOnboarding(t.pessoa);
+  else mostrarToast('Tarefa concluída · ' + pct + '% da integração');
+  desenhar();
+}
+
+/* o gatilho que a apresentação promete: um módulo alimentando os outros */
+function concluirOnboarding(pid) {
+  const p = pessoa(pid);
+  if (!ESTADO.clima.liberadaPara.includes(pid)) {
+    ESTADO.clima.liberadaPara.push(pid);
+    registrar('Onboarding', 'Clima', 'pesquisa dos 30 dias liberada para ' + p.nome.split(' ')[0]);
+  }
+  const tr = ESTADO.trilhas.find(t => t.id === 'integracao');
+  if (tr && !tr.matriculados.includes(pid)) {
+    tr.matriculados.push(pid);
+    registrar('Onboarding', 'T&D', p.nome.split(' ')[0] + ' matriculado na trilha obrigatória');
+  }
+  if (!ESTADO.desempenho.metas.some(m => m.pessoa === pid && m.experiencia)) {
+    ESTADO.desempenho.metas.push({
+      id: Date.now(), pessoa: pid, nome:'Fechar período de experiência', progresso:0,
+      prazo:'Prazo: 90 dias', experiencia:true
+    });
+    registrar('Onboarding', 'Desempenho', 'meta de período de experiência criada');
+  }
+}
+
+/* =====================================================================
+   MÓDULO 2 — CLIMA
+   ===================================================================== */
+function telaClima() {
+  const podeResponder = ESTADO.papel === 'colaborador' &&
+    ESTADO.clima.liberadaPara.includes(ESTADO.euId) && !ESTADO.clima.respondeu.includes(ESTADO.euId);
+  return podeResponder ? climaPesquisa() : climaResultados();
+}
+
+function climaPesquisa() {
+  return cabecalho('Pesquisa de clima', 'Sua resposta é anônima. Leva menos de um minuto.',
+      `<span class="pill pill-blue">Liberada pelo onboarding</span>`) +
+    `<div class="card"><div class="card-title">De 0 a 10, como você avalia cada ponto?</div>
+      ${ESTADO.clima.dimensoes.map(d => `<div class="likert-bloco">
+        <div class="likert-nome">${d.nome}</div>
+        <div class="likert" id="lk-${d.id}">
+          ${[0,1,2,3,4,5,6,7,8,9,10].map(n =>
+            `<button class="likert-btn" onclick="responder('${d.id}',${n},this)">${n}</button>`).join('')}
+        </div></div>`).join('')}
+      <button class="btn-cheio" onclick="enviarPesquisa()">Enviar respostas</button>
+    </div>` +
+    painelIntegracao('As notas entram na média geral na hora. Qualquer dimensão que cair abaixo de 7 vira sugestão de trilha no módulo de T&D.');
+}
+
+const respostasAtuais = {};
+function responder(dim, valor, botao) {
+  respostasAtuais[dim] = valor;
+  [...botao.parentNode.children].forEach(b => b.classList.remove('sel'));
+  botao.classList.add('sel');
+}
+function enviarPesquisa() {
+  const total = Object.keys(respostasAtuais).length;
+  if (total < ESTADO.clima.dimensoes.length) {
+    mostrarToast('Responda todas as ' + ESTADO.clima.dimensoes.length + ' dimensões');
+    return;
+  }
+  ESTADO.clima.dimensoes.forEach(d => { d.soma += respostasAtuais[d.id]; d.votos += 1; });
+  const media = Object.values(respostasAtuais).reduce((a, b) => a + b, 0) / total;
+  const e = ESTADO.clima.enps;
+  if (media >= 9) e.promotores++; else if (media >= 7) e.neutros++; else e.detratores++;
+  ESTADO.clima.respondeu.push(ESTADO.euId);
+
+  const fracas = ESTADO.clima.dimensoes.filter(d => nota(d) < 7);
+  if (fracas.length) sugerirTrilha(fracas[0]);
+  registrar('Clima', 'Desempenho', 'resposta contabilizada no eNPS do ciclo');
+  desenhar();
+}
+
+function sugerirTrilha(dim) {
+  if (ESTADO.trilhas.some(t => t.id === 'sug-' + dim.id)) return;
+  ESTADO.trilhas.push({
+    id:'sug-' + dim.id, nome:'Trilha sugerida: ' + dim.nome, area:'Sugerida pelo clima',
+    matriculados:[], sugerida:true,
+    modulos:[ {nome:'Diagnóstico da dimensão ' + dim.nome, feito:false},
+              {nome:'Plano de ação com o time', feito:false} ]
+  });
+  registrar('Clima', 'T&D', dim.nome + ' abaixo de 7 → trilha sugerida criada');
+}
+
+function climaResultados() {
+  const c = ESTADO.clima;
+  const totalVotos = c.enps.promotores + c.enps.neutros + c.enps.detratores;
+  const enps = Math.round((c.enps.promotores - c.enps.detratores) / totalVotos * 100);
+  const geral = c.dimensoes.reduce((s, d) => s + nota(d), 0) / c.dimensoes.length;
+  const eleRespondeu = ESTADO.clima.respondeu.includes(ESTADO.euId);
+  const semAcesso = ESTADO.papel === 'colaborador' && !c.liberadaPara.includes(ESTADO.euId);
+
+  if (semAcesso) return cabecalho('Pesquisa de clima', 'Ainda não liberada para você.') +
+    `<div class="card"><div class="aviso">${icone('clock','font-size:18px;color:#2563EB')}
+      <div><b>Sua pesquisa abre quando o onboarding fechar.</b>
+      <div style="font-size:12px;color:#64748B;margin-top:4px">Termine as tarefas no módulo de Onboarding e ela aparece aqui automaticamente.</div></div></div></div>` +
+    painelIntegracao('Este bloqueio não está escrito na tela: ele é calculado a partir do progresso do onboarding.');
+
+  return cabecalho('Clima organizacional',
+      ESTADO.papel === 'colaborador' ? 'Resultado da última pesquisa da empresa.' : 'Resultado consolidado · ' + totalVotos + ' respostas',
+      eleRespondeu ? `<span class="pill pill-green">Você já respondeu</span>` : '') +
+    metricas([
+      { rot:'eNPS',            val:(enps > 0 ? '+' : '') + enps, sub:enps >= 50 ? 'zona de excelência' : enps >= 0 ? 'zona de aperfeiçoamento' : 'zona crítica', up:enps >= 50 },
+      { rot:'Nota geral',      val:num(geral).replace('.', ','), sub:'média das 6 dimensões' },
+      { rot:'Participação',    val:totalVotos, sub:'respostas no ciclo' }
+    ]) +
+    `<div class="two-col">
+      <div class="card"><div class="card-title">Notas por dimensão</div><div class="bar-chart">
+      ${c.dimensoes.map(d => { const n = nota(d); return `<div class="bar-row">
+        <span class="bar-name">${d.nome}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${n * 10}%;background:${corDaNota(n)}"></div></div>
+        <span class="bar-val">${num(n).replace('.', ',')}</span></div>`; }).join('')}
+      </div></div>
+      <div class="card"><div class="card-title">Comentários abertos</div>
+      ${c.comentarios.map(cm => { const [bg, fg] = cm.cor.split('|');
+        return `<div class="comment-item"><div class="comment-avatar" style="background:${bg};color:${fg}">${icone('messages','font-size:12px')}</div>
+        <div><div class="comment-text">"${esc(cm.texto)}"</div><div class="comment-meta">${cm.autor} · ${cm.quando}</div></div></div>`; }).join('')}
+      </div>
+    </div>` +
+    painelIntegracao('Cada resposta recalcula as médias e o eNPS na hora. Dimensão abaixo de 7 gera trilha sugerida no T&D — abra o módulo e veja.');
+}
+
+/* =====================================================================
+   MÓDULO 3 — T&D
+   ===================================================================== */
+function telaTD() {
+  const minhas = ESTADO.trilhas.filter(t => t.matriculados.includes(ESTADO.euId));
+  const lista = ESTADO.papel === 'colaborador' ? minhas : ESTADO.trilhas;
+  const concluidos = t => t.modulos.filter(m => m.feito).length;
+  const pctT = t => Math.round(concluidos(t) / t.modulos.length * 100);
+
+  const cabeca = ESTADO.papel === 'colaborador'
+    ? cabecalho('Suas trilhas', 'Aprendizagem atribuída a você.', `<span class="pill pill-blue">${minhas.length} ativas</span>`)
+    : cabecalho('Treinamento e desenvolvimento', 'Trilhas da empresa e adesão do time.') +
+      metricas([
+        { rot:'Trilhas ativas',        val:ESTADO.trilhas.length, sub:'publicadas' },
+        { rot:'Certificados emitidos', val:ESTADO.certificados.length, sub:'no período', up:ESTADO.certificados.length > 0 },
+        { rot:'Matrículas',            val:ESTADO.trilhas.reduce((s, t) => s + t.matriculados.length, 0), sub:'somando todas as trilhas' }
+      ]);
+
+  const corpo = lista.length ? lista.map(t => `<div class="card">
+      <div class="trilha-topo">
+        <div class="lp-mod-icon" style="background:${t.sugerida ? '#FFFBEB' : '#EFF6FF'};width:34px;height:34px">
+          ${icone(t.sugerida ? 'road' : 'school', 'font-size:17px;color:' + (t.sugerida ? '#B45309' : '#1D4ED8'))}
+        </div>
+        <div style="flex:1;min-width:0">
+          <div class="trilha-nome">${esc(t.nome)}</div>
+          <div class="trilha-meta">${t.area} · ${t.modulos.length} módulos · ${t.matriculados.length} matriculados</div>
+        </div>
+        <span class="pill ${pctT(t) === 100 ? 'pill-green' : 'pill-gray'}">${pctT(t)}%</span>
+      </div>
+      ${barra(pctT(t), pctT(t) === 100 ? '#22C55E' : '#F59E0B')}
+      <div class="modulos">${t.modulos.map((m, i) => `
+        <div class="mod-row ${m.feito ? 'ok' : ''}" onclick="concluirModulo('${t.id}',${i})">
+          <div class="ob-task-check ${m.feito ? 'done' : ''}"></div>
+          <span class="mod-nome ${m.feito ? 'done' : ''}">${esc(m.nome)}</span>
+          ${m.feito ? '' : `<span class="mod-acao">${icone('player-play','font-size:13px')} assistir</span>`}
+        </div>`).join('')}</div>
+    </div>`).join('')
+    : `<div class="card"><div class="log-vazio">Você ainda não tem trilha atribuída. Feche o onboarding e a trilha obrigatória aparece aqui.</div></div>`;
+
+  const certs = ESTADO.certificados.length ? `<div class="card"><div class="card-title">Certificados</div>
+    ${ESTADO.certificados.map(c => `<div class="cert-row">${icone('certificate','font-size:18px;color:#B45309')}
+      <div style="flex:1"><div class="pessoa-nome">${esc(c.trilha)}</div>
+      <div class="pessoa-cargo">${esc(c.quem)} · emitido agora</div></div>
+      <span class="pill pill-green">Válido</span></div>`).join('')}</div>` : '';
+
+  return cabeca + corpo + certs +
+    painelIntegracao('Concluir todos os módulos emite o certificado e fecha automaticamente a meta ligada a esta trilha no módulo de Desempenho.');
+}
+
+function concluirModulo(trilhaId, i) {
+  const t = ESTADO.trilhas.find(x => x.id === trilhaId);
+  if (!t || t.modulos[i].feito) return;
+  if (ESTADO.papel === 'colaborador' && !t.matriculados.includes(ESTADO.euId)) {
+    mostrarToast('Você não está matriculado nesta trilha');
+    return;
+  }
+  t.modulos[i].feito = true;
+  if (t.modulos.every(m => m.feito)) {
+    ESTADO.certificados.push({ trilha:t.nome, quem:eu().nome });
+    registrar('T&D', 'Desempenho', 'trilha "' + t.nome + '" concluída → certificado emitido');
+    const meta = ESTADO.desempenho.metas.find(m => m.trilha === t.id);
+    if (meta) { meta.progresso = 100; meta.prazo = 'Concluída pela trilha'; }
+  } else {
+    mostrarToast('Módulo concluído');
+  }
+  desenhar();
+}
+
+/* =====================================================================
+   MÓDULO 4 — DESEMPENHO
+   ===================================================================== */
+function telaDesempenho() {
+  const d = ESTADO.desempenho;
+  if (ESTADO.papel === 'gestor') return desempenhoGestor();
+
+  const metas = d.metas.filter(m => m.pessoa === ESTADO.euId);
+  const feitas = metas.filter(m => m.progresso === 100).length;
+  const av = d.avaliacoes.filter(a => a.feita).length;
+
+  return cabecalho('Avaliação de desempenho', eu().nome + ' · ' + eu().cargo,
+      `<span class="pill pill-blue">Ciclo ${d.ciclo} · em andamento</span>`) +
+    metricas([
+      { rot:'Nota do ciclo anterior', val:num(d.notaAnterior).replace('.', ','), sub:'↑ +0,6 vs 2025.1', up:true },
+      { rot:'Metas concluídas',       val:feitas + '/' + metas.length, sub:(metas.length - feitas) + ' em andamento' },
+      { rot:'Avaliações recebidas',   val:av + '/' + d.avaliacoes.length, sub:(d.avaliacoes.length - av) + ' pendentes' }
+    ]) +
+    `<div class="card"><div class="card-title">Metas do ciclo</div>
+      ${metas.map(m => `<div class="meta-row">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <span class="meta-nome">${esc(m.nome)}</span>
+          <span class="meta-pct" style="color:${m.progresso === 100 ? '#15803D' : '#B45309'}">${m.progresso}%</span>
+        </div>
+        ${barra(m.progresso, m.progresso === 100 ? '#22C55E' : '#F59E0B')}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+          <span class="meta-prazo">${esc(m.prazo)}</span>
+          ${m.progresso < 100 ? `<span class="chip-acao" onclick="avancarMeta(${m.id})">+10%</span>` : ''}
+        </div></div>`).join('')}
+    </div>
+    <div class="card"><div class="card-title">Feedback 360°</div>
+      ${d.avaliacoes.map((a, i) => `<div class="pessoa-row" style="cursor:default">
+        <div class="comment-avatar" style="background:${a.feita ? '#F0FDF4' : '#FFFBEB'};color:${a.feita ? '#15803D' : '#B45309'}">
+          ${icone(a.feita ? 'check' : 'clock', 'font-size:13px')}</div>
+        <div style="flex:1"><div class="pessoa-nome">${esc(a.de)}</div><div class="pessoa-cargo">${a.papel}</div></div>
+        ${a.feita ? `<span class="pill pill-green">Avaliado</span>`
+          : `<span class="chip-acao" onclick="avaliar(${i})">${a.de === 'Autoavaliação' ? 'Responder' : 'Cobrar'}</span>`}
+      </div>`).join('')}
+    </div>` +
+    painelIntegracao('A meta "Certificação Google Ads" fecha sozinha quando a trilha correspondente for concluída no T&D. A meta de período de experiência nasce do Onboarding.');
+}
+
+function desempenhoGestor() {
+  const time = meuTime();
+  return cabecalho('Desempenho do time', 'Ciclo ' + ESTADO.desempenho.ciclo + ' · você avalia ' + time.length + ' pessoas') +
+    metricas([
+      { rot:'Liderados',        val:time.length, sub:'sob sua gestão' },
+      { rot:'Avaliações feitas',val:ESTADO.desempenho.avaliacoes.filter(a => a.feita).length, sub:'de ' + ESTADO.desempenho.avaliacoes.length },
+      { rot:'Metas do time',    val:ESTADO.desempenho.metas.length, sub:'no ciclo atual' }
+    ]) +
+    `<div class="card"><div class="card-title">Seus liderados</div>
+    ${time.map(p => {
+      const metas = ESTADO.desempenho.metas.filter(m => m.pessoa === p.id);
+      const media = metas.length ? Math.round(metas.reduce((s, m) => s + m.progresso, 0) / metas.length) : 0;
+      const [bg, fg] = cores(p);
+      return `<div class="pessoa-row" style="cursor:default">
+        <div class="comment-avatar" style="background:${bg};color:${fg}">${p.ini}</div>
+        <div style="flex:1;min-width:0"><div class="pessoa-nome">${esc(p.nome)}</div>
+          <div class="pessoa-cargo">${metas.length} metas · ${media}% de avanço médio</div>
+          ${barra(media)}</div>
+        <span class="chip-acao" onclick="mostrarToast('Formulário de avaliação de ${esc(p.nome.split(' ')[0])} abriria aqui')">Avaliar</span>
+      </div>`;
+    }).join('')}</div>` +
+    painelIntegracao('O gestor vê apenas quem se reporta a ele. A mesma tela, com outro papel no login, mostra outro conjunto de dados.');
+}
+
+function avancarMeta(id) {
+  const m = ESTADO.desempenho.metas.find(x => x.id === id);
+  if (!m) return;
+  m.progresso = Math.min(100, m.progresso + 10);
+  if (m.progresso === 100) { m.prazo = 'Concluída agora'; mostrarToast('Meta concluída!'); }
+  else mostrarToast('Meta atualizada para ' + m.progresso + '%');
+  desenhar();
+}
+function avaliar(i) {
+  ESTADO.desempenho.avaliacoes[i].feita = true;
+  mostrarToast('Avaliação registrada');
+  desenhar();
+}
+
+/* =====================================================================
+   MÓDULO 5 — R&S
+   ===================================================================== */
+function telaRS() {
+  if (ESTADO.papel === 'colaborador') {
+    return cabecalho('Recrutamento e seleção', 'Módulo restrito.') +
+      `<div class="locked-screen">
+        <div class="locked-icon">${icone('shield-check','font-size:24px')}</div>
+        <div class="locked-title">Você não tem acesso a este módulo</div>
+        <div class="locked-sub">O pipeline de candidatos é visível apenas para RH e gestores. Entre com outro papel para ver.</div>
+        <button class="btn-cheio" style="max-width:220px" onclick="goTo('login')">Trocar de papel</button>
+      </div>`;
+  }
+  const r = ESTADO.rs;
+  const colunas = r.etapas.map((et, i) => {
+    const lista = r.candidatos.filter(c => c.etapa === i);
+    return `<div class="kanban-col">
+      <div class="kanban-col-header"><span class="kanban-col-title">${et}</span>
+        <span class="kanban-count">${lista.length}</span></div>
+      ${lista.map(c => { const [bg, fg] = c.cor.split('|');
+        return `<div class="cand-card">
+          <div class="cand-top"><div class="cand-av" style="background:${bg};color:${fg}">${c.ini}</div>
+            <span class="cand-nome">${esc(c.nome)}</span></div>
+          <div class="cand-vaga">${esc(c.vaga)}</div>
+          <div class="cand-tags">${c.tags.map(t => `<span class="cand-tag ${c.score > 85 ? 'match' : ''}">${esc(t)}</span>`).join('')}</div>
+          <div class="score-row"><div class="score-bar"><div class="score-fill" style="width:${c.score}%;background:${c.score > 85 ? '#22C55E' : '#F59E0B'}"></div></div>
+            <span class="score-val">${c.score}%</span></div>
+          <div class="cand-acoes">
+            ${i > 0 ? `<button class="mini" onclick="moverCandidato(${c.id},-1)">←</button>` : '<span></span>'}
+            <button class="mini forte" onclick="moverCandidato(${c.id},1)">${i === r.etapas.length - 1 ? 'Contratar' : 'Avançar →'}</button>
+          </div>
+        </div>`; }).join('') || `<div class="col-vazia">vazio</div>`}
+    </div>`;
+  }).join('');
+
+  return cabecalho('Pipeline de candidatos', 'Mova os candidatos entre as etapas.',
+      `<span class="pill pill-blue">${r.candidatos.length} ativos</span>`) +
+    metricas([
+      { rot:'Vagas abertas',    val:3, sub:'em 2 áreas' },
+      { rot:'Candidatos',       val:r.candidatos.length, sub:'no funil' },
+      { rot:'Match médio',      val:Math.round(r.candidatos.reduce((s, c) => s + c.score, 0) / (r.candidatos.length || 1)) + '%', sub:'aderência às vagas', up:true }
+    ]) +
+    `<div class="kanban-board">${colunas}</div>` +
+    painelIntegracao('Avançar alguém da última etapa contrata a pessoa: ela some do funil e aparece no módulo de Onboarding com a jornada de 30 dias já montada. Esse é o "dados que se conversam" da apresentação.');
+}
+
+/* =====================================================================
+   MÓDULO 6 — OFFBOARDING
+   ===================================================================== */
+function telaOffboarding() {
+  if (ESTADO.papel === 'colaborador') {
+    return cabecalho('Offboarding', 'Módulo restrito.') +
+      `<div class="locked-screen">
+        <div class="locked-icon">${icone('shield-check','font-size:24px')}</div>
+        <div class="locked-title">Você não tem acesso a este módulo</div>
+        <div class="locked-sub">O offboarding é gerenciado pelo RH e gestores. Entre com outro papel para ver.</div>
+        <button class="btn-cheio" style="max-width:220px" onclick="goTo('login')">Trocar de papel</button>
+      </div>`;
+  }
+
+  const o = ESTADO.offboarding;
+  const d = o.desligamentos[0];
+  const feitas = d.checklist.filter(c => c.feita).length;
+  const pct = Math.round(feitas / d.checklist.length * 100);
+  const [bg, fg] = d.cor.split('|');
+
+  return cabecalho('Offboarding', 'Gestão de desligamentos em andamento.',
+      `<span class="pill pill-red">${o.desligamentos.length} em processo</span>`) +
+    metricas([
+      { rot:'Em processo', val:o.desligamentos.length, sub:'desligamentos ativos' },
+      { rot:'Concluídos no mês', val:7, sub:'julho 2025' },
+      { rot:'Turnover mensal', val:'2,4%', sub:'média: 1,8%' }
+    ]) +
+
+    /* card do colaborador em desligamento */
+    `<div class="card" style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+      <div class="comment-avatar" style="width:44px;height:44px;font-size:14px;background:${bg};color:${fg}">${d.ini}</div>
+      <div style="flex:1">
+        <div class="pessoa-nome" style="font-size:14px">${esc(d.nome)}</div>
+        <div class="pessoa-cargo">${esc(d.cargo)} · ${esc(d.area)}</div>
+        <div style="display:flex;gap:14px;margin-top:5px;font-size:11px;color:#94A3B8">
+          <span>${icone('calendar','font-size:12px')} Último dia: ${d.ultimoDia}</span>
+          <span>${icone('clock','font-size:12px')} ${d.tempo}</span>
+          <span>${icone('info-circle','font-size:12px')} ${d.tipo}</span>
+        </div>
+      </div>
+      <span class="pill pill-red" style="padding:5px 12px;font-size:11px">${d.diasRestantes} dias restantes</span>
+    </div>` +
+
+    /* checklist + entrevista lado a lado */
+    `<div class="two-col">
+      <div class="card">
+        <div class="card-title">Checklist de desligamento <span style="font-size:10px;color:#94A3B8;font-weight:400;margin-left:6px">${feitas}/${d.checklist.length} · ${pct}%</span></div>
+        ${barra(pct, pct === 100 ? '#22C55E' : '#2563EB')}
+        <div style="margin-top:10px">
+        ${d.checklist.map((c, i) => `<div class="ob-task" style="cursor:${c.feita ? 'default' : 'pointer'}" onclick="concluirCheckOff(${i})">
+          <div class="ob-task-check ${c.feita ? 'done' : ''}"></div>
+          <div style="flex:1">
+            <div class="ob-task-name ${c.feita ? 'done' : ''}">${esc(c.nome)}</div>
+            <div class="ob-task-meta">${c.resp} · ${c.feita ? 'concluído' : 'pendente'}</div>
+          </div>
+          <span class="pill ${c.resp === 'RH' ? 'pill-blue' : c.resp === 'TI' ? 'pill-amber' : c.resp === 'Gestor' ? 'pill-green' : 'pill-gray'}">${c.resp}</span>
+        </div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Entrevista de saída <span style="font-size:10px;color:#94A3B8;font-weight:400;margin-left:6px">· análise de sentimento automática</span></div>
+        ${d.entrevista.map(e => `<div style="border:0.5px solid #E2E8F0;border-radius:8px;padding:10px 12px;background:#F8FAFC;margin-bottom:8px">
+          <div style="font-size:12px;color:#0F1A2E;margin-bottom:5px">${esc(e.pergunta)}</div>
+          <div style="font-size:11px;color:#64748B;font-style:italic;border-left:2px solid #CBD5E1;padding-left:8px;line-height:1.5">"${esc(e.resp)}"</div>
+          <div style="margin-top:6px">
+            <span class="pill ${e.sentimento === 'positivo' ? 'pill-green' : e.sentimento === 'negativo' ? 'pill-red' : 'pill-gray'}">${e.sentimento === 'positivo' ? 'Positivo' : e.sentimento === 'negativo' ? 'Ponto de atenção' : 'Neutro'}</span>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>` +
+    painelIntegracao('Os motivos de saída da entrevista alimentam o módulo de Clima — "plano de carreira" e "remuneração" viram pontos de atenção nas próximas pesquisas.');
+}
+
+function concluirCheckOff(i) {
+  const c = ESTADO.offboarding.desligamentos[0].checklist[i];
+  if (c.feita) return;
+  c.feita = true;
+  const feitas = ESTADO.offboarding.desligamentos[0].checklist.filter(x => x.feita).length;
+  const total = ESTADO.offboarding.desligamentos[0].checklist.length;
+  if (feitas === total) {
+    registrar('Offboarding', 'RH', 'Desligamento de Rafael Martins concluído');
+  } else {
+    mostrarToast('Item concluído · ' + feitas + '/' + total + ' do checklist');
+  }
+  desenhar();
+}
+
+/* =====================================================================
+   MÓDULO 7 — BANCO DE HORAS
+   ===================================================================== */
+function telaBancoHoras() {
+  if (ESTADO.papel !== 'colaborador') return bancoHorasGestao();
+
+  const b = ESTADO.bancoHoras;
+  const saldoH = Math.floor(Math.abs(b.saldo) / 60);
+  const saldoM = Math.abs(b.saldo) % 60;
+  const saldoStr = (b.saldo >= 0 ? '+' : '-') + saldoH + 'h ' + String(saldoM).padStart(2,'0') + 'min';
+  const trabH = Math.floor(b.trabalhadoMes / 60);
+  const espH = Math.floor(b.esperadoMes / 60);
+  const compH = Math.floor(b.compensadoMes / 60);
+
+  const fmtDelta = d => {
+    if (d === 0) return '<span style="color:#94A3B8">= meta</span>';
+    const h = Math.floor(Math.abs(d) / 60), m = Math.abs(d) % 60;
+    const str = (h ? h + 'h ' : '') + (m ? String(m).padStart(2,'0') + 'min' : '');
+    return `<span style="color:${d > 0 ? '#15803D' : '#B91C1C'}">${d > 0 ? '+' : '-'}${str}</span>`;
+  };
+
+  return cabecalho('Banco de horas', eu().nome + ' · ' + eu().cargo,
+      `<span class="pill pill-gray" style="font-size:11px;padding:4px 10px">Julho 2025 ▾</span>`) +
+
+    /* card de saldo */
+    `<div class="card" style="display:flex;align-items:center;gap:20px;margin-bottom:12px">
+      <div style="flex:1">
+        <div style="font-size:11px;color:#64748B;margin-bottom:4px">Saldo atual</div>
+        <div style="font-size:32px;font-weight:500;color:${b.saldo >= 0 ? '#15803D' : '#B91C1C'}">${saldoStr}</div>
+        <div style="font-size:11px;color:#94A3B8;margin-top:2px">Atualizado hoje às 18h00</div>
+      </div>
+      <div style="width:0.5px;background:#E2E8F0;align-self:stretch"></div>
+      <div style="display:flex;gap:20px">
+        ${[['Trabalhadas', trabH + 'h'], ['Esperadas', espH + 'h'], ['Compensadas', compH + 'h']].map(([l,v]) =>
+          `<div style="text-align:center"><div style="font-size:18px;font-weight:500;color:#0F1A2E">${v}</div>
+           <div style="font-size:10px;color:#94A3B8;margin-top:2px">${l}</div></div>`).join('')}
+      </div>
+    </div>` +
+
+    /* semana atual */
+    `<div style="margin-bottom:12px">
+      <div class="card-title" style="margin-bottom:8px">Semana atual — 07 a 11 jul</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+        ${b.dias.map((d, i) => {
+          const isHoje = i === 4, isNeg = d.delta < 0;
+          return `<div class="metric-card" style="border-color:${isHoje ? '#93C5FD' : isNeg ? '#FCA5A5' : '#E2E8F0'};background:${isHoje ? '#EFF6FF' : isNeg ? '#FEF2F2' : '#fff'};padding:10px;text-align:center">
+            <div style="font-size:10px;color:${isHoje ? '#1D4ED8' : isNeg ? '#B91C1C' : '#94A3B8'}">${d.nome}</div>
+            <div style="font-size:14px;font-weight:500;color:#0F1A2E;margin:3px 0">${Math.floor(Math.abs(d.delta + 480) / 60)}h ${String((d.delta + 480) % 60).padStart(2,'0')}min</div>
+            <div style="font-size:10px">${fmtDelta(d.delta)}</div>
+            <div style="font-size:9px;color:#94A3B8">${d.entrada}–${d.saida}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>` +
+
+    `<div class="two-col">
+      <div class="card">
+        <div class="card-title">Solicitações de compensação</div>
+        ${b.solicitacoes.map(s => `<div class="ob-task" style="cursor:default">
+          <div style="flex:1">
+            <div class="ob-task-name">${esc(s.descricao)}</div>
+            <div class="ob-task-meta">${esc(s.detalhe)}</div>
+          </div>
+          <span class="pill ${s.status === 'aprovado' ? 'pill-green' : s.status === 'pendente' ? 'pill-amber' : 'pill-red'}">${s.status.charAt(0).toUpperCase() + s.status.slice(1)}</span>
+        </div>`).join('')}
+        <button class="btn-cheio" style="margin-top:8px" onclick="mostrarToast('Formulário de solicitação abriria aqui')">+ Nova solicitação</button>
+      </div>
+      <div class="card">
+        <div class="card-title">Histórico de lançamentos</div>
+        ${b.historico.map(h => `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:0.5px solid #F1F5F9">
+          <span style="font-size:11px;color:#94A3B8;width:40px;flex-shrink:0">${h.data}</span>
+          <span style="font-size:12px;color:#64748B;flex:1">${h.desc}</span>
+          <span style="font-size:12px;font-weight:500;color:${h.delta > 0 ? '#15803D' : h.delta < 0 ? '#B91C1C' : '#94A3B8'}">${h.delta > 0 ? '+' : h.delta < 0 ? '-' : '='}${h.delta !== 0 ? (Math.floor(Math.abs(h.delta)/60) ? Math.floor(Math.abs(h.delta)/60)+'h ' : '') + (Math.abs(h.delta)%60 ? String(Math.abs(h.delta)%60).padStart(2,'0')+'min' : '') : '0'}</span>
+        </div>`).join('')}
+      </div>
+    </div>` +
+    painelIntegracao('O saldo de horas é calculado automaticamente a partir dos lançamentos. Solicitações de compensação vão para aprovação do gestor antes de baixar o saldo.');
+}
+
+function bancoHorasGestao() {
+  const time = meuTime();
+  return cabecalho('Banco de horas do time', 'Saldos e aprovações pendentes.') +
+    metricas([
+      { rot:'Pessoas no time', val:time.length, sub:'sob sua gestão' },
+      { rot:'Aprovações pendentes', val:ESTADO.bancoHoras.solicitacoes.filter(s => s.status === 'pendente').length, sub:'aguardando sua ação' },
+      { rot:'Saldo médio', val:'+' + Math.floor(ESTADO.bancoHoras.saldo / 60) + 'h', sub:'no time este mês' }
+    ]) +
+    `<div class="card"><div class="card-title">Solicitações pendentes</div>
+    ${ESTADO.bancoHoras.solicitacoes.filter(s => s.status === 'pendente').map(s =>
+      `<div class="ob-task">
+        <div style="flex:1">
+          <div class="ob-task-name">${esc(s.descricao)}</div>
+          <div class="ob-task-meta">${esc(s.detalhe)}</div>
+        </div>
+        <button class="mini forte" onclick="aprovarSolic('${s.descricao}')">Aprovar</button>
+        <button class="mini" onclick="mostrarToast('Solicitação recusada')">Recusar</button>
+      </div>`).join('') || '<div class="log-vazio">Nenhuma solicitação pendente.</div>'}
+    </div>` +
+    painelIntegracao('O gestor aprova ou recusa aqui. A decisão atualiza o saldo do colaborador e aparece no histórico dele em tempo real.');
+}
+
+function aprovarSolic(desc) {
+  const s = ESTADO.bancoHoras.solicitacoes.find(x => x.descricao === desc);
+  if (s) { s.status = 'aprovado'; registrar('Banco de Horas', 'Colaborador', 'solicitação aprovada: ' + desc); }
+  desenhar();
+}
+
+function moverCandidato(id, dir) {
+  const c = ESTADO.rs.candidatos.find(x => x.id === id);
+  if (!c) return;
+  const nova = c.etapa + dir;
+  if (nova < 0) return;
+  if (nova >= ESTADO.rs.etapas.length) { contratar(c); return; }
+  c.etapa = nova;
+  mostrarToast(c.nome.split(' ')[0] + ' movido para ' + ESTADO.rs.etapas[nova]);
+  desenhar();
+}
+
+/* R&S alimentando o Onboarding — o momento de efeito da demonstração */
+function contratar(c) {
+  ESTADO.rs.candidatos = ESTADO.rs.candidatos.filter(x => x.id !== c.id);
+  const novoId = 'p' + c.id;
+  ESTADO.pessoas.push({ id:novoId, nome:c.nome, ini:c.ini, cargo:c.vaga.replace(' Jr', ' Júnior'),
+    gestor:'carlos', dia:1, cor:c.cor });
+  const base = [
+    ['Pré-entrada','RH','Enviar documentos de admissão','Prazo: antes do 1º dia'],
+    ['Semana 1','RH','Preencher ficha de dados pessoais','Prazo: dia 1'],
+    ['Semana 1','TI','Criar acessos e e-mail corporativo','Prazo: dia 1'],
+    ['Semana 2','Gestor','Reunião de alinhamento com o gestor','Prazo: semana 2'],
+    ['Mês 1','RH','Leitura do manual de cultura','Prazo: mês 1']
+  ];
+  let id = Date.now();
+  base.forEach(([fase, area, nome, meta]) =>
+    ESTADO.tarefas.push({ id:id++, pessoa:novoId, fase, area, nome, meta, feita:false }));
+  registrar('R&S', 'Onboarding', c.nome + ' contratada(o) → jornada de 30 dias criada');
+  desenhar();
+}
+
+/* =====================================================================
+   PESSOA ABERTA PELO RH / GESTOR
+   ===================================================================== */
+let pessoaAberta = null;
+function verPessoa(id) { pessoaAberta = id; desenhar(); }
+
+/* =====================================================================
+   DESENHO E NAVEGAÇÃO
+   ===================================================================== */
+function desenhar() {
+  $('page-onboarding').innerHTML = pessoaAberta ? onboardingPessoal(pessoaAberta) : telaOnboarding();
+  $('page-clima').innerHTML = telaClima();
+  $('page-td').innerHTML = telaTD();
+  $('page-desempenho').innerHTML = telaDesempenho();
+  $('page-rs').innerHTML = telaRS();
+  $('page-offboarding').innerHTML = telaOffboarding();
+  $('page-banco').innerHTML = telaBancoHoras();
+
+  // o menu também muda conforme o papel
+  const navRS = $('nav-rs');
+  if (navRS) navRS.classList.toggle('locked', ESTADO.papel === 'colaborador');
+  $('user-name').textContent = ESTADO.papel === 'rh' ? 'Ana Paula Souza'
+    : ESTADO.papel === 'gestor' ? 'Carlos Mota' : eu().nome;
+  $('user-avatar').textContent = ESTADO.papel === 'rh' ? 'AP' : ESTADO.papel === 'gestor' ? 'CM' : eu().ini;
+  $('user-role').textContent = ESTADO.papel === 'rh' ? 'Analista de RH'
+    : ESTADO.papel === 'gestor' ? 'Gestor de Marketing' : 'Colaborador';
+}
+
+function goTo(tela) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $('screen-' + tela).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function openPage(pagina) {
+  if (pagina !== 'onboarding') pessoaAberta = null;
+  document.querySelectorAll('.app-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.app-nav-item').forEach(n => n.classList.remove('active'));
+  const alvo = $('page-' + pagina);
+  (alvo || $('page-bloqueado')).classList.add('active');
+  const nav = $('nav-' + pagina);
+  if (nav) nav.classList.add('active');
+  const main = document.querySelector('.app-main');
+  if (main) main.scrollTop = 0;
+  window.scrollTo(0, 0);
+  desenhar();
+}
+function abrirBloqueado(el) {
+  document.querySelectorAll('.app-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.app-nav-item').forEach(n => n.classList.remove('active'));
+  $('page-bloqueado').classList.add('active');
+  el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+/* ---------- LOGIN ---------- */
+function selectRole(papel) {
+  ESTADO.papel = papel;
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  $('role-' + (papel === 'colaborador' ? 'colab' : papel)).classList.add('active');
+  $('campo-email').value = papel === 'rh' ? 'ana@empresa.com.br'
+    : papel === 'gestor' ? 'carlos@empresa.com.br' : 'lucas@empresa.com.br';
+}
+function doLogin() {
+  pessoaAberta = null;
+  goTo('app');
+  openPage('onboarding');
+  const nomes = { colaborador:'Lucas', rh:'Ana Paula', gestor:'Carlos' };
+  mostrarToast('Bem-vindo, ' + nomes[ESTADO.papel] + '! Você entrou como ' + ESTADO.papel + '.');
+}
+
+/* ---------- AVISO ---------- */
+let tempoToast = null;
+function mostrarToast(texto) {
+  const t = $('toast');
+  $('toast-text').textContent = texto;
+  t.classList.add('show');
+  clearTimeout(tempoToast);
+  tempoToast = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* mobile: traz a aba clicada pro centro da barra */
+document.querySelector('.app-nav-scroll')?.addEventListener('click', function (e) {
+  const item = e.target.closest('.app-nav-item');
+  if (item) item.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' });
+});
+
+/* rolagem suave dos links da landing */
+document.querySelectorAll('.lp-nav-link').forEach(b => b.addEventListener('click', () => {
+  const alvo = document.querySelector(b.dataset.alvo);
+  if (alvo) alvo.scrollIntoView({ behavior:'smooth' });
+}));
+
+desenhar();
+</script>
+</body>
+</html>
